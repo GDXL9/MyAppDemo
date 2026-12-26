@@ -5,50 +5,90 @@ import java.time.LocalDate
 import java.util.Calendar
 
 /**
- * 班次配置，从 SettingsManager 动态读取，所有组件共用
+ * 当前生效的排班配置（方案、对比、全局颜色），从 SettingsManager 动态读取，
+ * 主界面、设置页和小组件共用。
  */
 object ShiftConfig {
 
-    // 默认值（作为 fallback，仅在未初始化时使用）
-    private val DEFAULT_CYCLE = arrayOf("白", "夜", "休", "白", "夜", "休", "休", "休")
-    private val DEFAULT_BASE_CALENDAR: Calendar = Calendar.getInstance().apply {
-        set(2026, Calendar.APRIL, 25, 0, 0, 0)
-        set(Calendar.MILLISECOND, 0)
-    }
+    private val DEFAULT_PROFILE = ShiftProfile(
+        id = "default",
+        name = "四班",
+        cycle = listOf("白", "夜", "休", "白", "夜", "休", "休", "休"),
+        baseYear = 2026,
+        baseMonth = Calendar.APRIL,
+        baseDay = 25
+    )
 
-    // 当前生效配置
-    private var shiftCycle: Array<String> = DEFAULT_CYCLE
-    private var baseCalendar: Calendar = DEFAULT_BASE_CALENDAR
+    private var profiles: List<ShiftProfile> = listOf(DEFAULT_PROFILE)
+    private var activeProfile: ShiftProfile = DEFAULT_PROFILE
+    private var compareState: CompareState = CompareState(false, null, null)
+    private var shiftColors: Map<String, Int> = emptyMap()
 
     /**
      * 初始化配置（应用启动或设置变更时调用）
      */
     fun init(context: Context) {
-        val cycle = SettingsManager.getShiftCycle(context)
-        if (cycle.isNotEmpty()) {
-            shiftCycle = cycle.toTypedArray()
+        // 新出现在周期里的班次自动获得一个未被占用的颜色
+        SettingsManager.ensureAutomaticColors(context)
+        profiles = SettingsManager.getProfiles(context)
+        activeProfile = SettingsManager.getActiveProfile(context)
+        compareState = SettingsManager.getCompareState(context)
+
+        val overrides = SettingsManager.getShiftColors(context)
+        val names = LinkedHashSet<String>()
+        names.addAll(ShiftPalette.BASE_SHIFT_NAMES)
+        for (profile in profiles) names.addAll(profile.cycle)
+        names.addAll(overrides.keys)
+
+        val resolved = LinkedHashMap<String, Int>()
+        for (name in names) {
+            val color = overrides[name]
+                ?: SettingsManager.getBaseShiftColor(context, name)
+                ?: ShiftPalette.nextUnusedColor(resolved.values)
+            resolved[name] = color
         }
-        baseCalendar = SettingsManager.getBaseCalendar(context)
+        shiftColors = resolved
     }
 
-    fun getCycle(): Array<String> = shiftCycle
+    fun getProfiles(): List<ShiftProfile> = profiles
 
-    fun getBaseCalendar(): Calendar = baseCalendar
+    fun getActiveProfile(): ShiftProfile = activeProfile
 
-    /**
-     * 根据日期计算班次
-     */
-    fun getShiftForDate(date: Calendar): String {
+    fun getCycle(): Array<String> = activeProfile.cycle.toTypedArray()
+
+    fun getBaseCalendar(): Calendar = activeProfile.baseCalendar()
+
+    /** 当前生效方案在某天的班次 */
+    fun getShiftForDate(date: Calendar): String = getShiftForDate(date, activeProfile)
+
+    /** 指定方案在某天的班次 */
+    fun getShiftForDate(date: Calendar, profile: ShiftProfile): String {
         val targetDate = LocalDate.of(
             date.get(Calendar.YEAR),
             date.get(Calendar.MONTH) + 1,
             date.get(Calendar.DAY_OF_MONTH)
         )
-        val baseDate = LocalDate.of(
-            baseCalendar.get(Calendar.YEAR),
-            baseCalendar.get(Calendar.MONTH) + 1,
-            baseCalendar.get(Calendar.DAY_OF_MONTH)
+        return ShiftCalculator.getShiftForDate(
+            targetDate,
+            profile.baseLocalDate(),
+            profile.cycle
         )
-        return ShiftCalculator.getShiftForDate(targetDate, baseDate, shiftCycle.toList())
+    }
+
+    /**
+     * 对比开启且数据合法时返回 (A, B) 两份方案；否则返回 null。
+     * A 是日历格左侧颜色，B 是右侧颜色。
+     */
+    fun getCompareProfiles(): Pair<ShiftProfile, ShiftProfile>? {
+        if (!compareState.enabled) return null
+        val first = profiles.firstOrNull { it.id == compareState.aId } ?: return null
+        val second = profiles.firstOrNull { it.id == compareState.bId } ?: return null
+        if (first.id == second.id) return null
+        return first to second
+    }
+
+    /** 全局班次颜色（按班次名保存，所有方案共用） */
+    fun getShiftColor(shiftName: String): Int {
+        return shiftColors[shiftName] ?: ShiftPalette.PRESET_COLORS.first()
     }
 }

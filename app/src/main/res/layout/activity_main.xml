@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:padding="16dp"
     android:background="?android:attr/colorBackground">
 
-    <!-- 顶部导航栏：上月 | 年月选择 | 下月 | 设置 -->
+    <!-- 顶部导航栏：上月 | 年月选择 | 下月 | 回到当前 | 设置 -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -20,21 +21,24 @@
             android:layout_height="wrap_content"
             android:minWidth="0dp"
             android:minHeight="0dp"
-            android:paddingHorizontal="12dp"
+            android:paddingHorizontal="8dp"
             android:text="@string/prev_month"
             android:textSize="14sp" />
 
-        <TextView
+        <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/monthYearButton"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="center"
-            android:textSize="20sp"
             android:textStyle="bold"
             android:background="?android:attr/selectableItemBackground"
             android:textColor="?android:attr/textColorPrimary"
-            android:singleLine="true" />
+            android:singleLine="true"
+            app:autoSizeTextType="uniform"
+            app:autoSizeMinTextSize="12sp"
+            app:autoSizeMaxTextSize="20sp"
+            app:autoSizeStepGranularity="1sp" />
 
         <Button
             android:id="@+id/nextMonthButton"
@@ -42,8 +46,20 @@
             android:layout_height="wrap_content"
             android:minWidth="0dp"
             android:minHeight="0dp"
-            android:paddingHorizontal="12dp"
+            android:paddingHorizontal="8dp"
             android:text="@string/next_month"
+            android:textSize="14sp" />
+
+        <Button
+            android:id="@+id/btnBackToCurrent"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:layout_marginStart="4dp"
+            android:paddingHorizontal="8dp"
+            android:maxLines="1"
+            android:text="@string/back_to_current"
             android:textSize="14sp" />
 
         <Button
@@ -54,8 +70,43 @@
             android:minHeight="0dp"
             android:text="@string/settings"
             android:layout_marginStart="4dp"
+            android:paddingHorizontal="8dp"
             android:textSize="14sp"/>
 
+    </LinearLayout>
+
+    <!-- 排班方案切换：横向滚动，点击立即生效 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/main_profiles_label"
+            android:textColor="?android:attr/textColorSecondary"
+            android:textSize="12sp" />
+
+        <HorizontalScrollView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:layout_weight="1"
+            android:scrollbars="none">
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/mainProfileChipGroup"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:chipSpacingHorizontal="4dp"
+                app:chipSpacingVertical="0dp"
+                app:selectionRequired="true"
+                app:singleLine="true"
+                app:singleSelection="true" />
+        </HorizontalScrollView>
     </LinearLayout>
 
     <!-- 当前城市天气 -->
@@ -188,7 +239,47 @@
         android:layout_height="0dp"
         android:layout_weight="1"
         android:layout_marginTop="8dp"
+        android:contentDescription="@string/calendar_swipe_hint"
         android:numColumns="7"
         android:stretchMode="columnWidth" />
+
+    <!-- 对比说明 + 颜色—班次图例 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvCompareSummary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="?android:attr/textColorSecondary"
+            android:textSize="12sp"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/legend_label"
+                android:textColor="?android:attr/textColorSecondary"
+                android:textSize="12sp" />
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/legendChipGroup"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1"
+                app:chipSpacingHorizontal="4dp"
+                app:chipSpacingVertical="0dp" />
+        </LinearLayout>
+    </LinearLayout>
 
 </LinearLayout>

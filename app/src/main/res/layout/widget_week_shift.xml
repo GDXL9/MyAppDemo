@@ -45,13 +45,94 @@
                 android:textColor="@color/text_primary"
                 android:paddingTop="2dp"/>
 
-            <TextView
-                android:id="@+id/day1Shift"
-                android:layout_width="wrap_content"
+            <FrameLayout
+                android:id="@+id/day1ShiftBox"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textSize="10sp"
-                android:textColor="@color/text_primary"
-                android:paddingTop="2dp"/>
+                android:layout_marginStart="1.5dp"
+                android:layout_marginEnd="1.5dp">
+
+                <ImageView
+                    android:id="@+id/day1ShiftOutline"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/bg_widget_shift_outline" />
+
+                <TextView
+                    android:id="@+id/day1Shift"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:paddingTop="3dp"
+                    android:paddingBottom="2dp"
+                    android:textSize="10sp"
+                    android:textColor="@color/text_primary" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:id="@+id/day1ShiftSplit"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="1.5dp"
+                android:layout_marginEnd="1.5dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <FrameLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+
+                    <ImageView
+                        android:id="@+id/day1ShiftOutlineA"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@null"
+                        android:importantForAccessibility="no"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/bg_widget_shift_outline_left" />
+
+                    <TextView
+                        android:id="@+id/day1ShiftA"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:paddingTop="3dp"
+                        android:paddingBottom="2dp"
+                        android:textSize="9sp" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+
+                    <ImageView
+                        android:id="@+id/day1ShiftOutlineB"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@null"
+                        android:importantForAccessibility="no"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/bg_widget_shift_outline_right" />
+
+                    <TextView
+                        android:id="@+id/day1ShiftB"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:paddingTop="3dp"
+                        android:paddingBottom="2dp"
+                        android:textSize="9sp" />
+                </FrameLayout>
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/day1Weather"
@@ -87,13 +168,94 @@
                 android:textColor="@color/text_primary"
                 android:paddingTop="2dp"/>
 
-            <TextView
-                android:id="@+id/day2Shift"
-                android:layout_width="wrap_content"
+            <FrameLayout
+                android:id="@+id/day2ShiftBox"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textSize="10sp"
-                android:textColor="@color/text_primary"
-                android:paddingTop="2dp"/>
+                android:layout_marginStart="1.5dp"
+                android:layout_marginEnd="1.5dp">
+
+                <ImageView
+                    android:id="@+id/day2ShiftOutline"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/bg_widget_shift_outline" />
+
+                <TextView
+                    android:id="@+id/day2Shift"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:paddingTop="3dp"
+                    android:paddingBottom="2dp"
+                    android:textSize="10sp"
+                    android:textColor="@color/text_primary" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:id="@+id/day2ShiftSplit"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="1.5dp"
+                android:layout_marginEnd="1.5dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <FrameLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+
+                    <ImageView
+                        android:id="@+id/day2ShiftOutlineA"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@null"
+                        android:importantForAccessibility="no"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/bg_widget_shift_outline_left" />
+
+                    <TextView
+                        android:id="@+id/day2ShiftA"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:paddingTop="3dp"
+                        android:paddingBottom="2dp"
+                        android:textSize="9sp" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+
+                    <ImageView
+                        android:id="@+id/day2ShiftOutlineB"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@null"
+                        android:importantForAccessibility="no"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/bg_widget_shift_outline_right" />
+
+                    <TextView
+                        android:id="@+id/day2ShiftB"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:paddingTop="3dp"
+                        android:paddingBottom="2dp"
+                        android:textSize="9sp" />
+                </FrameLayout>
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/day2Weather"
@@ -129,13 +291,94 @@
                 android:textColor="@color/text_primary"
                 android:paddingTop="2dp"/>
 
-            <TextView
-                android:id="@+id/day3Shift"
-                android:layout_width="wrap_content"
+            <FrameLayout
+                android:id="@+id/day3ShiftBox"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textSize="10sp"
-                android:textColor="@color/text_primary"
-                android:paddingTop="2dp"/>
+                android:layout_marginStart="1.5dp"
+                android:layout_marginEnd="1.5dp">
+
+                <ImageView
+                    android:id="@+id/day3ShiftOutline"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/bg_widget_shift_outline" />
+
+                <TextView
+                    android:id="@+id/day3Shift"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:paddingTop="3dp"
+                    android:paddingBottom="2dp"
+                    android:textSize="10sp"
+                    android:textColor="@color/text_primary" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:id="@+id/day3ShiftSplit"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="1.5dp"
+                android:layout_marginEnd="1.5dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <FrameLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+
+                    <ImageView
+                        android:id="@+id/day3ShiftOutlineA"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@null"
+                        android:importantForAccessibility="no"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/bg_widget_shift_outline_left" />
+
+                    <TextView
+                        android:id="@+id/day3ShiftA"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:paddingTop="3dp"
+                        android:paddingBottom="2dp"
+                        android:textSize="9sp" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+
+                    <ImageView
+                        android:id="@+id/day3ShiftOutlineB"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@null"
+                        android:importantForAccessibility="no"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/bg_widget_shift_outline_right" />
+
+                    <TextView
+                        android:id="@+id/day3ShiftB"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:paddingTop="3dp"
+                        android:paddingBottom="2dp"
+                        android:textSize="9sp" />
+                </FrameLayout>
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/day3Weather"
@@ -171,13 +414,94 @@
                 android:textColor="@color/text_primary"
                 android:paddingTop="2dp"/>
 
-            <TextView
-                android:id="@+id/day4Shift"
-                android:layout_width="wrap_content"
+            <FrameLayout
+                android:id="@+id/day4ShiftBox"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textSize="10sp"
-                android:textColor="@color/text_primary"
-                android:paddingTop="2dp"/>
+                android:layout_marginStart="1.5dp"
+                android:layout_marginEnd="1.5dp">
+
+                <ImageView
+                    android:id="@+id/day4ShiftOutline"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/bg_widget_shift_outline" />
+
+                <TextView
+                    android:id="@+id/day4Shift"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:paddingTop="3dp"
+                    android:paddingBottom="2dp"
+                    android:textSize="10sp"
+                    android:textColor="@color/text_primary" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:id="@+id/day4ShiftSplit"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="1.5dp"
+                android:layout_marginEnd="1.5dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <FrameLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+
+                    <ImageView
+                        android:id="@+id/day4ShiftOutlineA"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@null"
+                        android:importantForAccessibility="no"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/bg_widget_shift_outline_left" />
+
+                    <TextView
+                        android:id="@+id/day4ShiftA"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:paddingTop="3dp"
+                        android:paddingBottom="2dp"
+                        android:textSize="9sp" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+
+                    <ImageView
+                        android:id="@+id/day4ShiftOutlineB"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@null"
+                        android:importantForAccessibility="no"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/bg_widget_shift_outline_right" />
+
+                    <TextView
+                        android:id="@+id/day4ShiftB"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:paddingTop="3dp"
+                        android:paddingBottom="2dp"
+                        android:textSize="9sp" />
+                </FrameLayout>
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/day4Weather"
@@ -213,13 +537,94 @@
                 android:textColor="@color/text_primary"
                 android:paddingTop="2dp"/>
 
-            <TextView
-                android:id="@+id/day5Shift"
-                android:layout_width="wrap_content"
+            <FrameLayout
+                android:id="@+id/day5ShiftBox"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textSize="10sp"
-                android:textColor="@color/text_primary"
-                android:paddingTop="2dp"/>
+                android:layout_marginStart="1.5dp"
+                android:layout_marginEnd="1.5dp">
+
+                <ImageView
+                    android:id="@+id/day5ShiftOutline"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/bg_widget_shift_outline" />
+
+                <TextView
+                    android:id="@+id/day5Shift"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:paddingTop="3dp"
+                    android:paddingBottom="2dp"
+                    android:textSize="10sp"
+                    android:textColor="@color/text_primary" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:id="@+id/day5ShiftSplit"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="1.5dp"
+                android:layout_marginEnd="1.5dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <FrameLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+
+                    <ImageView
+                        android:id="@+id/day5ShiftOutlineA"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@null"
+                        android:importantForAccessibility="no"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/bg_widget_shift_outline_left" />
+
+                    <TextView
+                        android:id="@+id/day5ShiftA"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:paddingTop="3dp"
+                        android:paddingBottom="2dp"
+                        android:textSize="9sp" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+
+                    <ImageView
+                        android:id="@+id/day5ShiftOutlineB"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@null"
+                        android:importantForAccessibility="no"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/bg_widget_shift_outline_right" />
+
+                    <TextView
+                        android:id="@+id/day5ShiftB"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:paddingTop="3dp"
+                        android:paddingBottom="2dp"
+                        android:textSize="9sp" />
+                </FrameLayout>
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/day5Weather"
@@ -255,13 +660,94 @@
                 android:textColor="@color/text_primary"
                 android:paddingTop="2dp"/>
 
-            <TextView
-                android:id="@+id/day6Shift"
-                android:layout_width="wrap_content"
+            <FrameLayout
+                android:id="@+id/day6ShiftBox"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textSize="10sp"
-                android:textColor="@color/text_primary"
-                android:paddingTop="2dp"/>
+                android:layout_marginStart="1.5dp"
+                android:layout_marginEnd="1.5dp">
+
+                <ImageView
+                    android:id="@+id/day6ShiftOutline"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/bg_widget_shift_outline" />
+
+                <TextView
+                    android:id="@+id/day6Shift"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:paddingTop="3dp"
+                    android:paddingBottom="2dp"
+                    android:textSize="10sp"
+                    android:textColor="@color/text_primary" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:id="@+id/day6ShiftSplit"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="1.5dp"
+                android:layout_marginEnd="1.5dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <FrameLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+
+                    <ImageView
+                        android:id="@+id/day6ShiftOutlineA"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@null"
+                        android:importantForAccessibility="no"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/bg_widget_shift_outline_left" />
+
+                    <TextView
+                        android:id="@+id/day6ShiftA"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:paddingTop="3dp"
+                        android:paddingBottom="2dp"
+                        android:textSize="9sp" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+
+                    <ImageView
+                        android:id="@+id/day6ShiftOutlineB"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@null"
+                        android:importantForAccessibility="no"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/bg_widget_shift_outline_right" />
+
+                    <TextView
+                        android:id="@+id/day6ShiftB"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:paddingTop="3dp"
+                        android:paddingBottom="2dp"
+                        android:textSize="9sp" />
+                </FrameLayout>
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/day6Weather"
@@ -297,13 +783,94 @@
                 android:textColor="@color/text_primary"
                 android:paddingTop="2dp"/>
 
-            <TextView
-                android:id="@+id/day7Shift"
-                android:layout_width="wrap_content"
+            <FrameLayout
+                android:id="@+id/day7ShiftBox"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textSize="10sp"
-                android:textColor="@color/text_primary"
-                android:paddingTop="2dp"/>
+                android:layout_marginStart="1.5dp"
+                android:layout_marginEnd="1.5dp">
+
+                <ImageView
+                    android:id="@+id/day7ShiftOutline"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/bg_widget_shift_outline" />
+
+                <TextView
+                    android:id="@+id/day7Shift"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:paddingTop="3dp"
+                    android:paddingBottom="2dp"
+                    android:textSize="10sp"
+                    android:textColor="@color/text_primary" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:id="@+id/day7ShiftSplit"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="1.5dp"
+                android:layout_marginEnd="1.5dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <FrameLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+
+                    <ImageView
+                        android:id="@+id/day7ShiftOutlineA"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@null"
+                        android:importantForAccessibility="no"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/bg_widget_shift_outline_left" />
+
+                    <TextView
+                        android:id="@+id/day7ShiftA"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:paddingTop="3dp"
+                        android:paddingBottom="2dp"
+                        android:textSize="9sp" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+
+                    <ImageView
+                        android:id="@+id/day7ShiftOutlineB"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@null"
+                        android:importantForAccessibility="no"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/bg_widget_shift_outline_right" />
+
+                    <TextView
+                        android:id="@+id/day7ShiftB"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:paddingTop="3dp"
+                        android:paddingBottom="2dp"
+                        android:textSize="9sp" />
+                </FrameLayout>
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/day7Weather"

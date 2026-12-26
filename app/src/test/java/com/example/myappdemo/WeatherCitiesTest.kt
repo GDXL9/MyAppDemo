@@ -27,4 +27,11 @@ class WeatherCitiesTest {
         assertEquals("广东省", WeatherCities.findById("shenzhen").province)
         assertEquals(WeatherCities.DEFAULT, WeatherCities.findById("not_found"))
     }
+
+    @Test
+    fun jiaozuoIsAvailableInHenan() {
+        val cities = WeatherCities.citiesForProvince("河南省")
+        assertEquals("焦作", WeatherCities.findById("jiaozuo").name)
+        assertTrue(cities.any { it.id == "jiaozuo" })
+    }
 }

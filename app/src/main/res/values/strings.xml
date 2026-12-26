@@ -18,6 +18,7 @@
     <!-- ==================== 通用按钮 (Common Buttons) ==================== -->
     <string name="prev_month">上月</string>
     <string name="next_month">下月</string>
+    <string name="back_to_current">回到当前</string>
     <string name="settings">设置</string>
     <string name="back">返回</string>
     <string name="confirm">确定</string>
@@ -33,6 +34,16 @@
     <string name="week_friday">五</string>
     <string name="week_saturday">六</string>
     <string name="week_sunday">日</string>
+    <string name="main_profiles_label">方案</string>
+    <string name="calendar_swipe_hint">左右滑动日历可切换月份</string>
+    <string name="legend_label">图例</string>
+    <string name="compare_summary">对比：左 A「%1$s」 · 右 B「%2$s」</string>
+    <string name="compare_toast_title">%1$d年%2$d月%3$d日 排班对比</string>
+    <string name="compare_toast_line">%1$s「%2$s」：%3$s · %4$s</string>
+    <string name="compare_label_a">A</string>
+    <string name="compare_label_b">B</string>
+    <string name="compare_shift_a">A %1$s</string>
+    <string name="compare_shift_b">B %1$s</string>
 
     <!-- ==================== 设置页面 (Settings Activity) ==================== -->
     <string name="shift_scheduling">班次排列</string>
@@ -46,11 +57,59 @@
     <string name="setting_cycle_empty_error">班次周期不能为空</string>
     <string name="setting_cycle_invalid_error">请输入有效的班次周期</string>
 
+    <!-- ==================== 多方案 / 对比 / 颜色 ==================== -->
+    <string name="setting_profiles_label">排班方案</string>
+    <string name="setting_profiles_hint">点击卡片切换当前方案；长按卡片可修改基准日期、重命名或删除</string>
+    <string name="setting_editing_profile">当前编辑：%1$s</string>
+    <string name="add_profile">＋ 新增方案</string>
+    <string name="profile_add_title">新增方案</string>
+    <string name="profile_rename_title">重命名方案</string>
+    <string name="profile_name_label">方案名称</string>
+    <string name="profile_name_hint">例如：四班</string>
+    <string name="profile_name_empty">方案名称不能为空</string>
+    <string name="profile_name_duplicate">已存在同名方案</string>
+    <string name="profile_base_date_label">基准日期（周期第一天的日期）</string>
+    <string name="profile_add_cycle_note">新方案会先复制当前方案的班次周期，创建后可在下方修改。</string>
+    <string name="profile_added">已新增方案「%1$s」</string>
+    <string name="profile_renamed">方案已重命名</string>
+    <string name="profile_base_date_updated">基准日期已更新</string>
+    <string name="profile_deleted">方案已删除</string>
+    <string name="profile_delete_title">删除方案</string>
+    <string name="profile_delete_message">确定要删除「%1$s」吗？此操作不可恢复。</string>
+    <string name="profile_delete_last">至少需要保留一个方案</string>
+    <string name="profile_manage_title">管理「%1$s」</string>
+    <string name="profile_action_base_date">修改基准日期</string>
+    <string name="profile_action_rename">重命名</string>
+    <string name="profile_action_delete">删除方案</string>
+    <string name="profile_switch_unsaved_title">有尚未保存的周期修改</string>
+    <string name="profile_switch_unsaved_message">「%1$s」的周期修改还没有保存，是否保存？</string>
+    <string name="save_changes">保存修改</string>
+    <string name="discard_changes">不保存</string>
+    <string name="setting_compare_label">排班对比</string>
+    <string name="setting_compare_switch">在日历中对比两个方案</string>
+    <string name="setting_compare_hint">开启后主日历左右分色（左 A、右 B）；大号周排班小组件同步显示 A/B 双色描框对比，小号组件仍显示当前方案。</string>
+    <string name="setting_compare_a">A 方案</string>
+    <string name="setting_compare_b">B 方案</string>
+    <string name="setting_compare_need_two">至少需要两个方案才能开启对比</string>
+    <string name="setting_compare_same">对比的两个方案不能相同</string>
+    <string name="setting_colors_label">班次颜色</string>
+    <string name="setting_colors_hint">点击色块修改颜色；同名班次在所有方案中共用一套颜色</string>
+    <string name="color_dialog_title">修改「%1$s」的颜色</string>
+    <string name="color_dialog_palette_label">预设色板</string>
+    <string name="color_dialog_hex_hint">自定义色值，如 #64B5F6</string>
+    <string name="color_dialog_hex_invalid">请输入有效的 #RRGGBB 颜色值</string>
+    <string name="color_dialog_reset">恢复默认</string>
+    <string name="color_reset_all">全部恢复默认</string>
+    <string name="color_reset_all_title">恢复默认颜色</string>
+    <string name="color_reset_all_message">将清除所有自定义颜色，恢复初始配色，是否继续？</string>
+    <string name="color_reset_done">已恢复默认颜色</string>
+
     <!-- ==================== 班次提示 (Shift Toast) ==================== -->
     <string name="shift_day_time">（当日）8:00 ~ 20:00</string>
     <string name="shift_night_time">（当日）20:00 ~ 次日8:00</string>
     <string name="shift_rest">今天休息</string>
     <string name="shift_format">%1$d年%2$d月%3$d日:%4$s班\n%5$s</string>
+    <string name="shift_custom_time">自定义班次</string>
 
     <!-- ==================== 权限提示 (Permission) ==================== -->
     <string name="permission_alarm_title">需要开启后台权限</string>

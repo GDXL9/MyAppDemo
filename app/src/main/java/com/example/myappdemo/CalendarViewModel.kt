@@ -24,6 +24,8 @@ class CalendarViewModel : ViewModel() {
     }
 
     fun generateCalendarDays(): List<CalendarDay> {
+        val compareProfiles = ShiftConfig.getCompareProfiles()
+
         val calendar = Calendar.getInstance().apply {
             set(currentYear, currentMonth, 1, 0, 0, 0)
             set(Calendar.MILLISECOND, 0)
@@ -42,25 +44,35 @@ class CalendarViewModel : ViewModel() {
 
         val result = mutableListOf<CalendarDay>()
 
+        fun makeDay(year: Int, month: Int, day: Int, isCurrentMonth: Boolean): CalendarDay {
+            val dateCal = Calendar.getInstance().apply {
+                set(year, month, day, 0, 0, 0)
+                set(Calendar.MILLISECOND, 0)
+            }
+            val compareA = compareProfiles?.let { ShiftConfig.getShiftForDate(dateCal, it.first) }
+            val compareB = compareProfiles?.let { ShiftConfig.getShiftForDate(dateCal, it.second) }
+            return CalendarDay(
+                year = year,
+                month = month,
+                day = day,
+                shift = ShiftConfig.getShiftForDate(dateCal),
+                isCurrentMonth = isCurrentMonth,
+                compareShiftA = compareA,
+                compareShiftB = compareB
+            )
+        }
+
         // 上个月末尾
         for (i in offset downTo 1) {
             val day = prevMonthDays - i + 1
             val prevYear = if (currentMonth == 0) currentYear - 1 else currentYear
             val prevMonth = if (currentMonth == 0) 11 else currentMonth - 1
-            val dateCal = Calendar.getInstance().apply {
-                set(prevYear, prevMonth, day, 0, 0, 0)
-                set(Calendar.MILLISECOND, 0)
-            }
-            result.add(CalendarDay(prevYear, prevMonth, day, ShiftConfig.getShiftForDate(dateCal), false))
+            result.add(makeDay(prevYear, prevMonth, day, false))
         }
 
         // 当月
         for (day in 1..daysInMonth) {
-            val dateCal = Calendar.getInstance().apply {
-                set(currentYear, currentMonth, day, 0, 0, 0)
-                set(Calendar.MILLISECOND, 0)
-            }
-            result.add(CalendarDay(currentYear, currentMonth, day, ShiftConfig.getShiftForDate(dateCal), true))
+            result.add(makeDay(currentYear, currentMonth, day, true))
         }
 
         // 下个月开头
@@ -68,11 +80,7 @@ class CalendarViewModel : ViewModel() {
         for (day in 1..remaining) {
             val nextYear = if (currentMonth == 11) currentYear + 1 else currentYear
             val nextMonth = if (currentMonth == 11) 0 else currentMonth + 1
-            val dateCal = Calendar.getInstance().apply {
-                set(nextYear, nextMonth, day, 0, 0, 0)
-                set(Calendar.MILLISECOND, 0)
-            }
-            result.add(CalendarDay(nextYear, nextMonth, day, ShiftConfig.getShiftForDate(dateCal), false))
+            result.add(makeDay(nextYear, nextMonth, day, false))
         }
 
         return result
